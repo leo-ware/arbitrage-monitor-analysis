@@ -1,0 +1,259 @@
+ModelRequestNode(request=ModelRequest(parts=[], instructions="Your job is to find prediction markets that are possible arbitrage
+ opportunities.\n\nThese will come in one of two main forms:\n    1. Markets where prices should be the same: There could be two
+ markets\n    on the same event. These might be on different platforms. Since, A = B, P(A) = P(B).\n    2. Markets on mutually e
+xclusive events: These are markets where one of the events\n    on the first market precludes an event on the second market. So,
+ ~(A & B), implying that\n    P(A) + P(B) <= 1.\n    3. Markets where one result implies another: These would be pairs of market
+s where\n    an outcome from one market (call this event A) implies an outcome from another market\n    (call this event B). Sin
+ce, A -> B, P(B) <= P(A).\n\nBe careful when inspecting the exact resolution criteria. It can sometimes be the case that,\ndue t
+o details of the resolution criteria, one of these relationships is not exact. If you\naren't sure, make sure to note it down.\n
+\nYou will be equipped with search tools to help you find relevant markets. You should use these\ntools to find markets that mee
+t the criteria for arbitrage opportunities.\n\nReturn your response as a JSON object with the following schema.\n{'thinking': Fi
+eldInfo(annotation=str, required=True), 'candidates': FieldInfo(annotation=list[ArbitrageCandidate], required=True)}\n{'market_i
+d': FieldInfo(annotation=str, required=True), 'description': FieldInfo(annotation=str, required=True), 'confidence': FieldInfo(a
+nnotation=Literal['high', 'medium', 'low'], required=True)}\n\nYou are searching for arbitrages on the following market: {market
+_id: '3d78397c-6de9-4cc6-9a66-01586211838c'}"))
+
+
+CallToolsNode(model_response=ModelResponse(parts=[ThinkingPart(content="We need to produce JSON with thinking and candidates. We
+ have one market ID to analyze: 3d78397c-6de9-4cc6-9a66-01586211838c. Need to find arbitrage opportunities with other markets. W
+e must use search tools; but we have no tool definitions provided earlier. Usually we have a browser search tool. We'll search t
+he market ID.", provider_name='openrouter', provider_details={'format': 'unknown', 'index': 0, 'type': 'reasoning.text'})], usag
+e=RequestUsage(input_tokens=453, output_tokens=140, details={'is_byok': False, 'reasoning_tokens': 84, 'image_tokens': 0}), mode
+l_name='openai/gpt-oss-120b', timestamp=datetime.datetime(2026, 1, 19, 0, 14, 18, 463455, tzinfo=datetime.timezone.utc), provide
+r_name='openrouter', provider_url='https://openrouter.ai/api/v1', provider_details={'finish_reason': 'stop', 'downstream_provide
+r': 'Novita', 'cost': 5.765e-05, 'upstream_inference_cost': None, 'is_byok': False, 'timestamp': datetime.datetime(2026, 1, 19,
+0, 14, 16, tzinfo=TzInfo(0))}, provider_response_id='gen-1768781656-ErtrDpic47hLZOj9Bozq', finish_reason='stop', run_id='60b71ef
+8-cbab-4898-8362-c5dc058233ae'))
+
+ModelRequestNode(request=ModelRequest(parts=[RetryPromptPart(content='Please return text or include your response in a tool call
+.', tool_call_id='pyd_ai_fefded2888504a8d9a5f573ea95b5d86', timestamp=datetime.datetime(2026, 1, 19, 0, 14, 18, 491409, tzinfo=d
+atetime.timezone.utc))], instructions="Your job is to find prediction markets that are possible arbitrage opportunities.\n\nThes
+e will come in one of two main forms:\n    1. Markets where prices should be the same: There could be two markets\n    on the sa
+me event. These might be on different platforms. Since, A = B, P(A) = P(B).\n    2. Markets on mutually exclusive events: These
+are markets where one of the events\n    on the first market precludes an event on the second market. So, ~(A & B), implying tha
+t\n    P(A) + P(B) <= 1.\n    3. Markets where one result implies another: These would be pairs of markets where\n    an outcome
+ from one market (call this event A) implies an outcome from another market\n    (call this event B). Since, A -> B, P(B) <= P(A
+).\n\nBe careful when inspecting the exact resolution criteria. It can sometimes be the case that,\ndue to details of the resolu
+tion criteria, one of these relationships is not exact. If you\naren't sure, make sure to note it down.\n\nYou will be equipped
+with search tools to help you find relevant markets. You should use these\ntools to find markets that meet the criteria for arbi
+trage opportunities.\n\nReturn your response as a JSON object with the following schema.\n{'thinking': FieldInfo(annotation=str,
+ required=True), 'candidates': FieldInfo(annotation=list[ArbitrageCandidate], required=True)}\n{'market_id': FieldInfo(annotatio
+n=str, required=True), 'description': FieldInfo(annotation=str, required=True), 'confidence': FieldInfo(annotation=Literal['high
+', 'medium', 'low'], required=True)}\n\nYou are searching for arbitrages on the following market: {market_id: '3d78397c-6de9-4cc
+6-9a66-01586211838c'}"))
+
+CallToolsNode(model_response=ModelResponse(parts=[ThinkingPart(content='We need to return JSON with fields. Must provide JSON ob
+ject with keys thinking and candidates.\n\nWe need to search for arbitrage opportunities for given market id 3d78397c-6de9-4cc6-
+9a66-01586211838c. We need to find other markets that relate to it.\n\nFirst, look up the market to get description.', provider_
+name='openrouter', provider_details={'format': 'unknown', 'index': 0, 'type': 'reasoning.text'}),
+
+ToolCallPart(tool_name='_marke
+t_lookup_tool', args='{\n  "market_id": "3d78397c-6de9-4cc6-9a66-01586211838c"\n}', tool_call_id='functions._market_lookup_tool_
+286b')], usage=RequestUsage(input_tokens=782, output_tokens=128, details={'is_byok': False, 'reasoning_tokens': 77, 'image_token
+s': 0}), model_name='openai/gpt-oss-120b', timestamp=datetime.datetime(2026, 1, 19, 0, 14, 19, 248561, tzinfo=datetime.timezone.
+utc), provider_name='openrouter', provider_url='https://openrouter.ai/api/v1', provider_details={'finish_reason': 'tool_calls',
+'downstream_provider': 'DeepInfra', 'cost': 0.0001941, 'upstream_inference_cost': None, 'is_byok': False, 'timestamp': datetime.
+datetime(2026, 1, 19, 0, 14, 18, tzinfo=TzInfo(0))}, provider_response_id='gen-1768781658-b3vW2xKIJx6YgB1F9jiq', finish_reason='
+tool_call', run_id='60b71ef8-cbab-4898-8362-c5dc058233ae'))
+
+ModelRequestNode(request=ModelRequest(parts=[ToolReturnPart(tool_name='_market_lookup_tool', content='| id | title | description
+ | rules_text | exchange | status | outcome_type | outcomes | tags | close_time | resolve_time | last_updated | external_id | ev
+ent_id | url |\n|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|\n| 3d78397c-6de9-4cc6-9a66-01586211838c | Marquett
+e wins by over 9.5 Points? (Marquette wins by over 9.5 Points) | Marquette wins by over 9.5 Points | If Marquette wins by more t
+han 9.5 points in the Marquette at DePaul men\'s college basketball game originally scheduled for Jan 16, 2026, then the market
+resolves to Yes.\nKalshi is not affiliated,  associated,  authorized, endorsed by, or in any way officially connected with the N
+CAA. All trademarks, logos, and brand names are the property of their respective owners. | KALSHI | OPEN | BINARY | [{"id":"yes"
+,"label":"Marquette wins by over 9.5 Points"},{"id":"no","label":"Marquette wins by over 9.5 Points"}] | ["strike:greater"] | 20
+26-01-31 01:30:00 | None | 2026-01-16 00:03:52.174380 | KXNCAAMBSPREAD-26JAN16MARQDEP-MARQ9 | KXNCAAMBSPREAD-26JAN16MARQDEP | ht
+tps://kalshi.com/markets/KXNCAAMBSPREAD-26JAN16MARQDEP-MARQ9 |', tool_call_id='functions._market_lookup_tool_286b', timestamp=da
+tetime.datetime(2026, 1, 19, 0, 14, 21, 361744, tzinfo=datetime.timezone.utc))], instructions="Your job is to find prediction ma
+rkets that are possible arbitrage opportunities.\n\nThese will come in one of two main forms:\n    1. Markets where prices shoul
+d be the same: There could be two markets\n    on the same event. These might be on different platforms. Since, A = B, P(A) = P(
+B).\n    2. Markets on mutually exclusive events: These are markets where one of the events\n    on the first market precludes a
+n event on the second market. So, ~(A & B), implying that\n    P(A) + P(B) <= 1.\n    3. Markets where one result implies anothe
+r: These would be pairs of markets where\n    an outcome from one market (call this event A) implies an outcome from another mar
+ket\n    (call this event B). Since, A -> B, P(B) <= P(A).\n\nBe careful when inspecting the exact resolution criteria. It can s
+ometimes be the case that,\ndue to details of the resolution criteria, one of these relationships is not exact. If you\naren't s
+ure, make sure to note it down.\n\nYou will be equipped with search tools to help you find relevant markets. You should use thes
+e\ntools to find markets that meet the criteria for arbitrage opportunities.\n\nReturn your response as a JSON object with the f
+ollowing schema.\n{'thinking': FieldInfo(annotation=str, required=True), 'candidates': FieldInfo(annotation=list[ArbitrageCandid
+ate], required=True)}\n{'market_id': FieldInfo(annotation=str, required=True), 'description': FieldInfo(annotation=str, required
+=True), 'confidence': FieldInfo(annotation=Literal['high', 'medium', 'low'], required=True)}\n\nYou are searching for arbitrages
+ on the following market: {market_id: '3d78397c-6de9-4cc6-9a66-01586211838c'}"))
+
+CallToolsNode(model_response=ModelResponse(parts=[ThinkingPart(content='We have one market: Marquette wins by over 9.5 Points (b
+inary). Need to find arbitrage opportunities; i.e., find other markets that are related.\n\nPossibilities:\n- A market about Mar
+quette winning by over 9.5 points (maybe same on other platform) – same outcome.\n- Markets on mutually exclusive events: For ba
+sketball, maybe market about point spread of other side (DePaul wins by over 9.5 points) – these are mutually exclusive: if Marq
+uette wins by >9.5, then DePaul cannot win by >9.5. However need ensure they are indeed mutually exclusive (cannot both be true)
+. If one side wins by >9.5, the other can\'t also be >9.5 (since only one team will win). So P(Marquette >9.5) + P(DePaul >9.5)
+<= 1. So arbitrage if sum >1.\n\n- Markets where outcome implies another: e.g., market "Marquette wins by over 5 points" implies
+ "Marquette wins by over 9.5 points"? Actually the reverse: if win by >9.5 then also win by >5. So probability of >5 must be >=
+probability of >9.5.\n\nThus need to search for related markets: maybe "Marquette wins by over 5 points", "Marquette wins by ove
+r 9.5 points" on other platforms, or DePaul covers spread.\n\nLet\'s use vector search for similar markets query: "Marquette bas
+ketball point spread 9.5"', provider_name='openrouter', provider_details={'format': 'unknown', 'index': 0, 'type': 'reasoning.te
+xt'}),
+
+ToolCallPart(tool_name='_vector_search_tool', args='{\n  "query": "Marquette wins by over 9.5 points",\n  "limit": 10\n}'
+, tool_call_id='functions._vector_search_tool_38e0')], usage=RequestUsage(input_tokens=1199, output_tokens=366, details={'is_byo
+k': False, 'reasoning_tokens': 315, 'image_tokens': 0}), model_name='openai/gpt-oss-120b', timestamp=datetime.datetime(2026, 1,
+19, 0, 14, 28, 364605, tzinfo=datetime.timezone.utc), provider_name='openrouter', provider_url='https://openrouter.ai/api/v1', p
+rovider_details={'finish_reason': 'tool_calls', 'downstream_provider': 'DeepInfra', 'cost': 0.000116301, 'upstream_inference_cos
+t': None, 'is_byok': False, 'timestamp': datetime.datetime(2026, 1, 19, 0, 14, 22, tzinfo=TzInfo(0))}, provider_response_id='gen
+-1768781661-fuYAeXy7NPhluJdXSnOo', finish_reason='tool_call', run_id='60b71ef8-cbab-4898-8362-c5dc058233ae'))
+
+ModelRequestNode(request=ModelRequest(parts=[ToolReturnPart(tool_name='_vector_search_tool', content='| id | title | description
+ | exchange | close_time | status | url | similarity_score |\n|---|---|---|---|---|---|---|---|\n| f5473e40-e957-4df9-b59c-c82b3
+2508469 | Who will win a PGA Tour Major in 2026? (Marco Penge) | Marco Penge | KALSHI | 2026-12-31 15:00:00 | OPEN | https://kal
+shi.com/markets/KXPGAMAJORWIN-26-MPEN | 0.2823624817781243 |\n| 5b8e6c84-4b01-41a4-b0e4-f2bb6e9ad155 | Who will win a PGA Tour M
+ajor in 2026? (Maverick McNealy) | Maverick McNealy | KALSHI | 2026-12-31 15:00:00 | OPEN | https://kalshi.com/markets/KXPGAMAJO
+RWIN-26-MMCN | 0.27917381773307115 |\n| 99022ff5-1107-491f-a514-8e893d3c6cbe | Who will host Saturday Night Live Season 51? (Gia
+nnis Antetokounmpo) | Giannis Antetokounmpo | KALSHI | 2026-12-31 15:00:00 | OPEN | https://kalshi.com/markets/KXSNLHOST-26-GIA
+| 0.2574223704867492 |\n| 76da5ef6-565b-44b8-babc-da6e41658285 | Who will win a PGA Tour Major in 2026? (Joaquin Niemann) | Joaq
+uin Niemann | KALSHI | 2026-12-31 15:00:00 | OPEN | https://kalshi.com/markets/KXPGAMAJORWIN-26-JNIE | 0.2562220616274469 |\n| 9
+61d8a65-423f-4d8d-9dd4-f46751c6a517 | Best AI in Dec 2026? (LLaMA:: Meta) | LLaMA:: Meta | KALSHI | 2026-12-31 15:00:00 | OPEN |
+ https://kalshi.com/markets/KXLLM1-26DEC31-META | 0.25025497375399075 |\n| c43cf005-2629-486a-9981-6ba8534ba9b5 | AI model score
+s ≥ 90% on FrontierMath Benchmark before 2027? | This market will resolve to "Yes" if a state-of-the-art (SOTA) AI model achieve
+s a score of 90% or greater on the FrontierMath Exam by December 31, 2026, 11:59 PM ET. Otherwise, the market will resolve to "N
+o".\n\nThe primary resolution source will be information from EpochAI however a consensus of credible reporting may also be used
+.  | POLYMARKET | 2026-12-31 00:00:00 | OPEN | https://polymarket.com/event/ai-model-scores-90-on-frontiermath-benchmark-before-
+2027 | 0.24894873804159579 |\n| c7079e67-a9ae-463b-9daa-b3ddd3a90e69 | Who will win a PGA Tour Major in 2026? (Collin Morikawa)
+| Collin Morikawa | KALSHI | 2026-12-31 15:00:00 | OPEN | https://kalshi.com/markets/KXPGAMAJORWIN-26-CMOR | 0.24182704237216002
+ |\n| 9db4fa08-7283-438a-b2bf-71a5e4cbbe8f | Who will win the Fields Medal in 2026? (Will Sawin) | Will Sawin | KALSHI | 2026-12
+-31 15:00:00 | OPEN | https://kalshi.com/markets/KXFIELDS-26-WSAW | 0.24017100094729704 |\n| 323e4dda-8068-4b8d-8f8f-51a74fc83f7
+4 | Will Merab Dvalishvili fight Rob Font next? | This market will resolve according to the next UFC fighter that Merab Dvalishv
+ili is officially announced to face in a UFC bout.\n\nResolution for this market will be based on the next UFC fighter that Mera
+b Dvalishvili is officially announced to fight, regardless of whether the fight ends up taking place.\n\nOnly official announcem
+ents from the UFC, which include a scheduled date for the bout, will count. Announcements with no date or which do not confirm t
+hat the fight is official, speculation, or other unofficial announcements will not count.\n\nIf Dvalishvili is officially announ
+ced to fight any non-listed fighter or no qualifying announcement is made by December 31, 2026, 11:59 PM ET, this market will re
+solve to “Other”.\n\nThe primary resolution source for this market will be official information from the UFC (https://www.ufc.co
+m/). | POLYMARKET | 2026-12-31 00:00:00 | OPEN | https://polymarket.com/event/who-will-merab-dvalishivili-fight-next | 0.2388954
+9142745237 |\n| 327cbb92-a514-4e79-8507-04836818fcbd | Who will win a PGA Tour Major in 2026? (Min Woo Lee) | Min Woo Lee | KALS
+HI | 2026-12-31 15:00:00 | OPEN | https://kalshi.com/markets/KXPGAMAJORWIN-26-MWLE | 0.23883031375227537 |', tool_call_id='funct
+ions._vector_search_tool_38e0', timestamp=datetime.datetime(2026, 1, 19, 0, 14, 32, 252364, tzinfo=datetime.timezone.utc))], ins
+tructions="Your job is to find prediction markets that are possible arbitrage opportunities.\n\nThese will come in one of two ma
+in forms:\n    1. Markets where prices should be the same: There could be two markets\n    on the same event. These might be on
+different platforms. Since, A = B, P(A) = P(B).\n    2. Markets on mutually exclusive events: These are markets where one of the
+ events\n    on the first market precludes an event on the second market. So, ~(A & B), implying that\n    P(A) + P(B) <= 1.\n
+  3. Markets where one result implies another: These would be pairs of markets where\n    an outcome from one market (call this
+event A) implies an outcome from another market\n    (call this event B). Since, A -> B, P(B) <= P(A).\n\nBe careful when inspec
+ting the exact resolution criteria. It can sometimes be the case that,\ndue to details of the resolution criteria, one of these
+relationships is not exact. If you\naren't sure, make sure to note it down.\n\nYou will be equipped with search tools to help yo
+u find relevant markets. You should use these\ntools to find markets that meet the criteria for arbitrage opportunities.\n\nRetu
+rn your response as a JSON object with the following schema.\n{'thinking': FieldInfo(annotation=str, required=True), 'candidates
+': FieldInfo(annotation=list[ArbitrageCandidate], required=True)}\n{'market_id': FieldInfo(annotation=str, required=True), 'desc
+ription': FieldInfo(annotation=str, required=True), 'confidence': FieldInfo(annotation=Literal['high', 'medium', 'low'], require
+d=True)}\n\nYou are searching for arbitrages on the following market: {market_id: '3d78397c-6de9-4cc6-9a66-01586211838c'}"))
+
+CallToolsNode(model_response=ModelResponse(parts=[ThinkingPart(content='We need to find arbitrage candidates for the given marke
+t (Marquette wins by over 9.5 Points). Likely other markets related: point spread markets for same game but different thresholds
+, or opposite outcome? Need markets where price should be same or sum <=1 etc.\n\nWe can search for Marquette vs DePaul point sp
+read markets. Use ts_vector search query "Marquette DePaul spread".{\n  "query": "Marquette DePaul spread",\n  "limit": 20\n}',
+provider_name='openrouter', provider_details={'format': 'unknown', 'index': 0, 'type': 'reasoning.text'})], usage=RequestUsage(i
+nput_tokens=2551, output_tokens=121, details={'is_byok': False, 'reasoning_tokens': 100, 'image_tokens': 0}), model_name='openai
+/gpt-oss-120b', timestamp=datetime.datetime(2026, 1, 19, 0, 14, 35, 384533, tzinfo=datetime.timezone.utc), provider_name='openro
+uter', provider_url='https://openrouter.ai/api/v1', provider_details={'finish_reason': 'stop', 'downstream_provider': 'NCompass'
+, 'cost': 0.00016143, 'upstream_inference_cost': None, 'is_byok': False, 'timestamp': datetime.datetime(2026, 1, 19, 0, 14, 32,
+tzinfo=TzInfo(0))}, provider_response_id='gen-1768781672-3n4NVFagwQFwncT9RZlR', finish_reason='stop', run_id='60b71ef8-cbab-4898
+-8362-c5dc058233ae'))
+
+Traceback (most recent call last):
+  File "/Users/leoware/Documents/projects/arbitrage-finder/.venv/lib/python3.13/site-packages/pydantic_ai/_agent_graph.py", line
+ 727, in _run_stream
+    raise ToolRetryError(m)
+pydantic_ai.exceptions.ToolRetryError: Please return text or include your response in a tool call.
+The above exception was the direct cause of the following exception:
+Traceback (most recent call last):
+  File "/Users/leoware/Documents/projects/arbitrage-finder/.venv/lib/python3.13/site-packages/IPython/core/interactiveshell.py",
+ line 3699, in run_code
+    await eval(code_obj, self.user_global_ns, self.user_ns)
+  File "/var/folders/l_/zjyw1l0d37x3lbbq6x4vvs_00000gn/T/ipykernel_31464/3347606465.py", line 18, in <module>
+    result = await main()
+             ^^^^^^^^^^^^
+  File "/var/folders/l_/zjyw1l0d37x3lbbq6x4vvs_00000gn/T/ipykernel_31464/3347606465.py", line 6, in main
+    async with arbitrage_agent_v1.iter(deps=deps) as agent_run:
+               ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "/usr/local/Cellar/python@3.13/3.13.1/Frameworks/Python.framework/Versions/3.13/lib/python3.13/contextlib.py", line 235,
+in __aexit__
+    await self.gen.athrow(value)
+  File "/Users/leoware/Documents/projects/arbitrage-finder/.venv/lib/python3.13/site-packages/pydantic_ai/agent/__init__.py", li
+ne 705, in iter
+    async with graph.iter(
+               ~~~~~~~~~~^
+        inputs=user_prompt_node,
+        ^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<3 lines>...
+        infer_name=False,
+        ^^^^^^^^^^^^^^^^^
+    ) as graph_run:
+    ^
+  File "/usr/local/Cellar/python@3.13/3.13.1/Frameworks/Python.framework/Versions/3.13/lib/python3.13/contextlib.py", line 235,
+in __aexit__
+    await self.gen.athrow(value)
+  File "/Users/leoware/Documents/projects/arbitrage-finder/.venv/lib/python3.13/site-packages/pydantic_graph/beta/graph.py", lin
+e 270, in iter
+    async with GraphRun[StateT, DepsT, OutputT](
+               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        graph=self,
+        ^^^^^^^^^^^
+    ...<3 lines>...
+        traceparent=traceparent,
+        ^^^^^^^^^^^^^^^^^^^^^^^^
+    ) as graph_run:
+    ^
+  File "/Users/leoware/Documents/projects/arbitrage-finder/.venv/lib/python3.13/site-packages/pydantic_graph/beta/graph.py", lin
+e 423, in __aexit__
+    await self._async_exit_stack.__aexit__(exc_type, exc_val, exc_tb)
+  File "/usr/local/Cellar/python@3.13/3.13.1/Frameworks/Python.framework/Versions/3.13/lib/python3.13/contextlib.py", line 768,
+in __aexit__
+    raise exc
+  File "/usr/local/Cellar/python@3.13/3.13.1/Frameworks/Python.framework/Versions/3.13/lib/python3.13/contextlib.py", line 749,
+in __aexit__
+    cb_suppress = cb(*exc_details)
+  File "/usr/local/Cellar/python@3.13/3.13.1/Frameworks/Python.framework/Versions/3.13/lib/python3.13/contextlib.py", line 162,
+in __exit__
+    self.gen.throw(value)
+    ~~~~~~~~~~~~~~^^^^^^^
+  File "/Users/leoware/Documents/projects/arbitrage-finder/.venv/lib/python3.13/site-packages/pydantic_graph/beta/graph.py", lin
+e 981, in _unwrap_exception_groups
+    raise exception
+  File "/Users/leoware/Documents/projects/arbitrage-finder/.venv/lib/python3.13/site-packages/pydantic_graph/beta/graph.py", lin
+e 750, in _run_tracked_task
+    result = await self._run_task(t_)
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/leoware/Documents/projects/arbitrage-finder/.venv/lib/python3.13/site-packages/pydantic_graph/beta/graph.py", lin
+e 782, in _run_task
+    output = await node.call(step_context)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/leoware/Documents/projects/arbitrage-finder/.venv/lib/python3.13/site-packages/pydantic_graph/beta/step.py", line
+ 253, in _call_node
+    return await node.run(GraphRunContext(state=ctx.state, deps=ctx.deps))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/leoware/Documents/projects/arbitrage-finder/.venv/lib/python3.13/site-packages/pydantic_ai/_agent_graph.py", line
+ 589, in run
+    async with self.stream(ctx):
+               ~~~~~~~~~~~^^^^^
+  File "/usr/local/Cellar/python@3.13/3.13.1/Frameworks/Python.framework/Versions/3.13/lib/python3.13/contextlib.py", line 221,
+in __aexit__
+    await anext(self.gen)
+  File "/Users/leoware/Documents/projects/arbitrage-finder/.venv/lib/python3.13/site-packages/pydantic_ai/_agent_graph.py", line
+ 603, in stream
+    async for _event in stream:
+        pass
+  File "/Users/leoware/Documents/projects/arbitrage-finder/.venv/lib/python3.13/site-packages/pydantic_ai/_agent_graph.py", line
+ 740, in _run_stream
+    async for event in self._events_iterator:
+        yield event
+  File "/Users/leoware/Documents/projects/arbitrage-finder/.venv/lib/python3.13/site-packages/pydantic_ai/_agent_graph.py", line
+ 729, in _run_stream
+    ctx.state.increment_retries(
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        ctx.deps.max_result_retries, error=e, model_settings=ctx.deps.model_settings
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/Users/leoware/Documents/projects/arbitrage-finder/.venv/lib/python3.13/site-packages/pydantic_ai/_agent_graph.py", line
+ 122, in increment_retries
+    raise exceptions.UnexpectedModelBehavior(message) from error
+pydantic_ai.exceptions.UnexpectedModelBehavior: Exceeded maximum retries (1) for output validation
